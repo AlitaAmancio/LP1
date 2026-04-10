@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="screen-shell" stylesheets="@../css/app.css" xmlns="http://javafx.com/javafx/17.0.10" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ui.Img1Controller">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <top>
+        <VBox spacing="4.0">
+            <children>
+                <Label styleClass="screen-title" text="Frutas" />
+                <Label styleClass="screen-subtitle" text="Gerencie frutas, bananas e uvas." />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <GridPane hgap="16.0" styleClass="content-grid" vgap="12.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="320.0" percentWidth="34.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="560.0" percentWidth="66.0" />
+            </columnConstraints>
+            <children>
+                <VBox spacing="10.0" styleClass="form-card compact-form" GridPane.columnIndex="0">
+                    <children>
+                        <Label styleClass="card-title" text="Cadastro" />
+                        <ComboBox fx:id="tipoFrutaCombo" promptText="Tipo de fruta" />
+                        <TextField fx:id="nomeField" promptText="Nome" />
+                        <HBox spacing="8.0">
+                            <children>
+                                <TextField fx:id="corField" promptText="Cor" HBox.hgrow="ALWAYS" />
+                                <TextField fx:id="pesoField" promptText="Peso" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Separator />
+                        <VBox fx:id="bananaBox" spacing="8.0">
+                            <children>
+                                <Label styleClass="field-section-title" text="Detalhes da Banana" />
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <TextField fx:id="tamanhoField" promptText="Tamanho" HBox.hgrow="ALWAYS" />
+                                        <TextField fx:id="tipoBananaField" promptText="Tipo" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <VBox fx:id="uvaBox" spacing="8.0">
+                            <children>
+                                <Label styleClass="field-section-title" text="Detalhes da Uva" />
+                                <TextField fx:id="variedadeField" promptText="Variedade" />
+                                <CheckBox fx:id="semSementeCheck" text="Sem semente" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="10.0" styleClass="table-card" GridPane.columnIndex="1">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <children>
+                                <Label styleClass="field-section-title" text="Buscar por nome" />
+                                <TextField fx:id="buscarNomeField" promptText="Ex.: banana" HBox.hgrow="ALWAYS" />
+                                <Button onAction="#onBuscarPorNome" styleClass="btn-accent" text="Buscar" />
+                                <Button onAction="#onRecarregar" styleClass="btn-neutral" text="Limpar Filtro" />
+                            </children>
+                        </HBox>
+                        <Label styleClass="card-title" text="Frutas Cadastradas" />
+                        <TableView fx:id="frutasTable" prefHeight="420.0">
+                            <columns>
+                                <TableColumn fx:id="colId" prefWidth="70.0" text="ID" />
+                                <TableColumn fx:id="colNome" prefWidth="170.0" text="Nome" />
+                                <TableColumn fx:id="colTipo" prefWidth="120.0" text="Tipo" />
+                                <TableColumn fx:id="colCor" prefWidth="120.0" text="Cor" />
+                                <TableColumn fx:id="colPeso" prefWidth="100.0" text="Peso" />
+                                <TableColumn fx:id="colTamanho" prefWidth="110.0" text="Tamanho" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </GridPane>
+    </center>
+    <bottom>
+        <VBox spacing="10.0" styleClass="actions-wrapper">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="action-row">
+                    <children>
+                        <VBox spacing="6.0" styleClass="action-section">
+                            <children>
+                                <Label styleClass="action-section-title" text="CRUD" />
+                                <FlowPane hgap="8.0" vgap="8.0">
+                                    <children>
+                                        <Button onAction="#onSalvar" styleClass="btn-primary" text="Salvar" />
+                                        <Button onAction="#onAtualizar" styleClass="btn-neutral" text="Atualizar" />
+                                        <Button onAction="#onExcluir" styleClass="btn-danger" text="Excluir" />
+                                    </children>
+                                </FlowPane>
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" styleClass="action-section">
+                            <children>
+                                <Label styleClass="action-section-title" text="Formulario" />
+                                <FlowPane hgap="8.0" vgap="8.0">
+                                    <children>
+                                        <Button onAction="#onNovo" styleClass="btn-neutral" text="Novo" />
+                                        <Button onAction="#onLimpar" styleClass="btn-neutral" text="Limpar" />
+                                    </children>
+                                </FlowPane>
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" styleClass="action-section">
+                            <children>
+                                <Label styleClass="action-section-title" text="Metodos da Classe" />
+                                <FlowPane hgap="8.0" vgap="8.0">
+                                    <children>
+                                        <Button onAction="#onMaturar" styleClass="btn-method" text="Maturar" />
+                                        <Button onAction="#onComer" styleClass="btn-method" text="Comer" />
+                                    </children>
+                                </FlowPane>
+                                <HBox spacing="8.0" fx:id="bananaMethodsBox">
+                                    <children>
+                                        <Button onAction="#onDescascar" styleClass="btn-method" text="Descascar" />
+                                        <Button onAction="#onFazerVitamina" styleClass="btn-method" text="Fazer Vitamina" />
+                                    </children>
+                                </HBox>
+                                <HBox spacing="8.0" fx:id="uvaMethodsBox">
+                                    <children>
+                                        <Button onAction="#onFazerSuco" styleClass="btn-method" text="Fazer Suco" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+                <Label fx:id="statusLabel" styleClass="status-label" text="Dados iniciais carregados." />
+            </children>
+        </VBox>
+    </bottom>
+</BorderPane>

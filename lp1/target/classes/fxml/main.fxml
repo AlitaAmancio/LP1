@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:controller="com.example.ui.MainViewController" styleClass="app-shell" stylesheets="@../css/app.css" xmlns="http://javafx.com/javafx/17.0.10" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <VBox spacing="4.0" styleClass="app-header">
+            <children>
+                <Label styleClass="app-title" text="Feira de Frutas" />
+                <Label styleClass="app-subtitle" text="Feira de frutas frescas e saudáveis." />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" styleClass="exercise-tabs" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Frutas">
+                    <content>
+                        <fx:include fx:id="img1" source="img1.fxml" />
+                    </content>
+                </Tab>
+                <Tab text="Cestas">
+                    <content>
+                        <fx:include fx:id="img2" source="img2.fxml" />
+                    </content>
+                </Tab>
+                <Tab text="Resumo">
+                    <content>
+                        <fx:include fx:id="img3" source="img3.fxml" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
