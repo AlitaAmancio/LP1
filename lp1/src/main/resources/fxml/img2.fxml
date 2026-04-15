@@ -38,6 +38,7 @@
                 <VBox spacing="10.0" styleClass="form-card compact-form" GridPane.columnIndex="0">
                     <children>
                         <Label styleClass="card-title" text="Cadastro" />
+                        <TextField fx:id="idField" editable="false" promptText="ID" />
                         <TextField fx:id="capacidadeField" promptText="Capacidade" />
                         <Separator />
                         <Label styleClass="field-section-title" text="Frutas vinculadas" />

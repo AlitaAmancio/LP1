@@ -1,12 +1,22 @@
 package com.example.ui;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 
 public class MainViewController {
 
     @FXML
     private TabPane tabPane;
+
+    @FXML
+    private Tab tabFrutas;
+
+    @FXML
+    private Tab tabCestas;
+
+    @FXML
+    private Tab tabResumo;
 
     @FXML
     private Img1Controller img1Controller;
@@ -24,19 +34,16 @@ public class MainViewController {
     }
 
     private void refreshCurrentTab() {
-        String tabText = tabPane.getSelectionModel().getSelectedItem() == null
-                ? ""
-                : tabPane.getSelectionModel().getSelectedItem().getText();
-
-        if ("Frutas".equals(tabText)) {
+        Tab selectedTab = tabPane.getSelectionModel().getSelectedItem();
+        if (selectedTab == tabFrutas) {
             img1Controller.refresh();
             return;
         }
-        if ("Cestas".equals(tabText)) {
+        if (selectedTab == tabCestas) {
             img2Controller.refresh();
             return;
         }
-        if ("Resumo e Conexao".equals(tabText)) {
+        if (selectedTab == tabResumo) {
             img3Controller.refresh();
         }
     }

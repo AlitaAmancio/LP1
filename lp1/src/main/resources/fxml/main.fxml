@@ -18,17 +18,17 @@
     <center>
         <TabPane fx:id="tabPane" styleClass="exercise-tabs" tabClosingPolicy="UNAVAILABLE">
             <tabs>
-                <Tab text="Frutas">
+                <Tab fx:id="tabFrutas" text="Frutas">
                     <content>
                         <fx:include fx:id="img1" source="img1.fxml" />
                     </content>
                 </Tab>
-                <Tab text="Cestas">
+                <Tab fx:id="tabCestas" text="Cestas">
                     <content>
                         <fx:include fx:id="img2" source="img2.fxml" />
                     </content>
                 </Tab>
-                <Tab text="Resumo">
+                <Tab fx:id="tabResumo" text="Resumo">
                     <content>
                         <fx:include fx:id="img3" source="img3.fxml" />
                     </content>
